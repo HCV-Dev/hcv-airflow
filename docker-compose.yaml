@@ -30,6 +30,12 @@
 #                               through its /internal/wa/send-template
 #   HCV_PORTAL_WA_TOKEN       - the portal's WA_SERVICE_TOKEN (keep it secret)
 #   HCV_WHATSAPP_MOCK         - "false" to send for real (default "true")
+#   HCV_INTERNAL_API_URL      - internal API base URL (hcv-internal-icu-api) for
+#                               the claims desk report, e.g. http://<host>:8000
+#   HCV_DESK_REPORT_TOKEN     - the internal API's DESK_REPORT_TOKEN (keep it secret)
+#   HCV_DESK_STUCK_DAYS       - days with no move before an item is "stuck" (default 14)
+#   HCV_DESK_REPORT_SHARE_DIR - where the claims desk month workbook goes
+#                               (default /mnt/reports/claims-desk)
 #   HCV_DEBIT_ORDER_TEMPLATE  - portal template name (default debit_order_rejected)
 #   HCV_REPORTS_SHARE_PATH    — host path of the mounted SMB reports share
 #                               (default /mnt/hcv-reports); mounted read-write at
@@ -119,8 +125,16 @@ x-airflow-common:
     AIRFLOW_VAR_HCV_PORTAL_API_URL: ${HCV_PORTAL_API_URL:-}
     AIRFLOW_VAR_HCV_PORTAL_WA_TOKEN: ${HCV_PORTAL_WA_TOKEN:-}
 
+    # ── Claims desk report via the internal API ─────────────────────────
+    # report_claims_desk reads the desk through the internal API, which takes
+    # this service token on one read-only route. Unset fails the task.
+    AIRFLOW_VAR_HCV_INTERNAL_API_URL: ${HCV_INTERNAL_API_URL:-}
+    AIRFLOW_VAR_HCV_DESK_REPORT_TOKEN: ${HCV_DESK_REPORT_TOKEN:-}
+    AIRFLOW_VAR_HCV_DESK_STUCK_DAYS: ${HCV_DESK_STUCK_DAYS:-14}
+
     # ── SMB reports share (bind-mounted at /mnt/reports, see volumes) ────
     AIRFLOW_VAR_HCV_MONTHLY_EXTRACT_SHARE_DIR: ${HCV_MONTHLY_EXTRACT_SHARE_DIR:-/mnt/reports/monthly}
+    AIRFLOW_VAR_HCV_DESK_REPORT_SHARE_DIR: ${HCV_DESK_REPORT_SHARE_DIR:-/mnt/reports/claims-desk}
     AIRFLOW_VAR_HCV_SHARE_MARKER_FILE: ${HCV_SHARE_MARKER_FILE:-.hcv-share-ok}
 
     # ── SMTP (email notifications — Gmail, ACTIVE) ──────────────────────
