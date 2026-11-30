@@ -87,6 +87,11 @@ x-airflow-common:
     AIRFLOW_CONN_HCV_ICU: ${HCV_ICU_CONN_STRING:-}
     # SFTP destination for extracts (SSH connection — URI or JSON description)
     AIRFLOW_CONN_HCV_SFTP: ${HCV_SFTP_CONN_STRING:-}
+    # refresh_uat_towing: the internal API's hcv_local databases (prod read-only
+    # role, UAT read-write). Set on the prod stack only. Empty = no connection,
+    # so the DAG fails its first task and changes nothing.
+    AIRFLOW_CONN_HCV_TOWING_PROD_DB: ${HCV_TOWING_PROD_DB_URL:-}
+    AIRFLOW_CONN_HCV_TOWING_UAT_DB: ${HCV_TOWING_UAT_DB_URL:-}
 
     # ── Airflow Variables (available to DAGs via Variable.get()) ─────────
     # AIRFLOW_VAR_* takes precedence over anything set in Admin → Variables,

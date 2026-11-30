@@ -139,6 +139,8 @@ Deployed per branch on the shared `hcv-net` network.
 | `HCV_SHARE_MARKER_FILE` | `.hcv-share-ok` | File that exists only on the real share, proving the mount is live |
 | `HCV_VALUE_DISCREPANCY_EMAIL` | `reporting@hcv.co.za` | Recipient(s) for `compare_vehicle_values` |
 | `HCV_VALUE_MARGIN_PCT` | `10` | Value-discrepancy threshold, percent |
+| `HCV_TOWING_PROD_DB_URL` | (empty) | Prod stack only. Prod internal API database for `refresh_uat_towing`, read-only role: `postgresql://airflow_ro:<password>@hcv-db:5432/hcv_local` |
+| `HCV_TOWING_UAT_DB_URL` | (empty) | Prod stack only. UAT internal API database for `refresh_uat_towing`: `postgresql://hcv:<password>@uat-hcv-reporting-api-db:5432/hcv_local` |
 | `FERNET_KEY` | (empty) | Encryption key for stored connections |
 | `SENDGRID_API_KEY` | (empty) | SendGrid API key — only if reverting email to SendGrid |
 | `SMTP_HOST` | `smtp.sendgrid.net` | SMTP server (only used by the disabled SendGrid block) |
@@ -153,6 +155,8 @@ Deployed per branch on the shared `hcv-net` network.
 | `hcv_icu` | `HCV_ICU_CONN_STRING` | ICU SQL Server |
 | `hcv_reporting_db` | `HCV_REPORTING_DB_URL` | Reporting PostgreSQL |
 | `hcv_sftp` | `HCV_SFTP_CONN_STRING` | SFTP destination for monthly/daily extracts |
+| `hcv_towing_prod_db` | `HCV_TOWING_PROD_DB_URL` | `refresh_uat_towing` source (read-only). Setup: hcv-airflow-dags README, `refresh_uat_towing` |
+| `hcv_towing_uat_db` | `HCV_TOWING_UAT_DB_URL` | `refresh_uat_towing` target |
 | `smtp_default` | `GMAIL_ADDRESS` + `GMAIL_APP_PASSWORD` | Default email sender (Gmail) |
 | `smtp_gmail` | `GMAIL_ADDRESS` + `GMAIL_APP_PASSWORD` | Explicit Gmail alias (same as `smtp_default`) |
 
