@@ -159,6 +159,15 @@ x-airflow-common:
     AIRFLOW_VAR_HCV_ICU_REHEARSAL_SCHEDULE: ${HCV_ICU_REHEARSAL_SCHEDULE:-0 2 1-7 * *}
     AIRFLOW_VAR_HCV_NON_WORKING_DAYS: ${HCV_NON_WORKING_DAYS:-}
 
+    # ── ICU v2 month end (icu_month_end, manual) ─────────────────────────
+    # Month-end exports from ICU v2's premium ledger (ACPremium, the new
+    # transaction-date ACPremium, ACCommSummary) to the reports share. Same
+    # network as the rehearsal: the URL is usually HCV_ICU_MIGRATION_URL's.
+    AIRFLOW_VAR_HCV_ICU_MONTHEND_URL: ${HCV_ICU_MONTHEND_URL:-}
+    AIRFLOW_VAR_HCV_ICU_MONTHEND_TOKEN: ${HCV_ICU_MONTHEND_TOKEN:-}
+    AIRFLOW_VAR_HCV_ICU_MONTHEND_SHARE_DIR: ${HCV_ICU_MONTHEND_SHARE_DIR:-/mnt/reports/icu-month-end}
+    AIRFLOW_VAR_HCV_ICU_MONTHEND_EMAILS: ${HCV_ICU_MONTHEND_EMAILS:-}
+
     # ── SMB reports share (bind-mounted at /mnt/reports, see volumes) ────
     AIRFLOW_VAR_HCV_MONTHLY_EXTRACT_SHARE_DIR: ${HCV_MONTHLY_EXTRACT_SHARE_DIR:-/mnt/reports/monthly}
     AIRFLOW_VAR_HCV_DESK_REPORT_SHARE_DIR: ${HCV_DESK_REPORT_SHARE_DIR:-/mnt/reports/claims-desk}
