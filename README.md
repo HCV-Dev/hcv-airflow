@@ -143,7 +143,8 @@ Deployed per branch on the shared `hcv-net` network.
 | `HCV_TOWING_UAT_DB_URL` | (empty) | Prod stack only. UAT internal API database for `refresh_uat_towing`: `postgresql://hcv:<password>@uat-hcv-reporting-api-db:5432/hcv_local` |
 | `HCV_ICU_MIGRATION_URL` | (empty) | Prod stack only. UAT ICU v2 API for `icu_migration_rehearsal`, on `hcv-icu-migration-net`: `http://hcv-uat-icu-api:8000` |
 | `HCV_ICU_MIGRATION_TOKEN` | (empty) | The UAT ICU v2 stack's `MIGRATION_SERVICE_TOKEN` |
-| `HCV_DESK_EXPORT_TOKEN` | (empty) | The internal API's `DESK_EXPORT_TOKEN`, for the rehearsal's desk export |
+| `HCV_ICU_DESK_EXPORT_URL` | `http://uat-hcv-reporting-api-api:8000` | The UAT internal API, for the rehearsal's desk export. Not `HCV_INTERNAL_API_URL` (prod's) |
+| `HCV_DESK_EXPORT_TOKEN` | (empty) | The UAT internal API's `DESK_EXPORT_TOKEN` |
 | `HCV_ICU_LINKS_FILE` | `/mnt/reports/icu-rehearsal/inputs/icu_vehicle_catalogue_links.csv` | Drop folder for the fleet links file (licensed data) |
 | `HCV_ICU_LINKS_MAX_AGE_DAYS` | `120` | Older links file gets a warning in the rehearsal email |
 | `HCV_ICU_REHEARSAL_SKIP` | (empty) | Stages always left out, comma-separated (hcv-icu-web names) |

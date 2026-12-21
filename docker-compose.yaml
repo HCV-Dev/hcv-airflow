@@ -144,6 +144,9 @@ x-airflow-common:
     # hcv-icu-migration-net (the worker's networks, below).
     AIRFLOW_VAR_HCV_ICU_MIGRATION_URL: ${HCV_ICU_MIGRATION_URL:-}
     AIRFLOW_VAR_HCV_ICU_MIGRATION_TOKEN: ${HCV_ICU_MIGRATION_TOKEN:-}
+    # The towing desk export comes from the UAT internal API (on hcv-net), not
+    # HCV_INTERNAL_API_URL above, which is prod's for report_claims_desk.
+    AIRFLOW_VAR_HCV_ICU_DESK_EXPORT_URL: ${HCV_ICU_DESK_EXPORT_URL:-http://uat-hcv-reporting-api-api:8000}
     AIRFLOW_VAR_HCV_DESK_EXPORT_TOKEN: ${HCV_DESK_EXPORT_TOKEN:-}
     AIRFLOW_VAR_HCV_ICU_LINKS_FILE: ${HCV_ICU_LINKS_FILE:-/mnt/reports/icu-rehearsal/inputs/icu_vehicle_catalogue_links.csv}
     AIRFLOW_VAR_HCV_ICU_LINKS_MAX_AGE_DAYS: ${HCV_ICU_LINKS_MAX_AGE_DAYS:-120}
