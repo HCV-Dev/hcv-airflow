@@ -139,8 +139,19 @@ Deployed per branch on the shared `hcv-net` network.
 | `HCV_SHARE_MARKER_FILE` | `.hcv-share-ok` | File that exists only on the real share, proving the mount is live |
 | `HCV_VALUE_DISCREPANCY_EMAIL` | `reporting@hcv.co.za` | Recipient(s) for `compare_vehicle_values` |
 | `HCV_VALUE_MARGIN_PCT` | `10` | Value-discrepancy threshold, percent |
-| `HCV_TOWING_PROD_DB_URL` | (empty) | Prod stack only. Prod internal API database for `refresh_uat_towing`, read-only role: `postgresql://airflow_ro:<password>@hcv-db:5432/hcv_local` |
+| `HCV_TOWING_PROD_DB_URL` | (empty) | Prod stack only. Prod internal API database for `refresh_uat_towing`, read-only role: `postgresql://airflow_ro:<password>@hcv-reporting-api-db:5432/hcv_local` |
 | `HCV_TOWING_UAT_DB_URL` | (empty) | Prod stack only. UAT internal API database for `refresh_uat_towing`: `postgresql://hcv:<password>@uat-hcv-reporting-api-db:5432/hcv_local` |
+| `HCV_ICU_MIGRATION_URL` | (empty) | Prod stack only. UAT ICU v2 API for `icu_migration_rehearsal`, on `hcv-icu-migration-net`: `http://hcv-uat-icu-api:8000` |
+| `HCV_ICU_MIGRATION_TOKEN` | (empty) | The UAT ICU v2 stack's `MIGRATION_SERVICE_TOKEN` |
+| `HCV_DESK_EXPORT_TOKEN` | (empty) | The internal API's `DESK_EXPORT_TOKEN`, for the rehearsal's desk export |
+| `HCV_ICU_LINKS_FILE` | `/mnt/reports/icu-rehearsal/inputs/icu_vehicle_catalogue_links.csv` | Drop folder for the fleet links file (licensed data) |
+| `HCV_ICU_LINKS_MAX_AGE_DAYS` | `120` | Older links file gets a warning in the rehearsal email |
+| `HCV_ICU_REHEARSAL_SKIP` | (empty) | Stages always left out, comma-separated (hcv-icu-web names) |
+| `HCV_ICU_FRESHNESS_DAYS` | `5` | HCVTrain's newest claim must be this close to the month-end, or nothing is cleared. `0` turns it off |
+| `HCV_ICU_REHEARSAL_SHARE_DIR` | `/mnt/reports/icu-rehearsal` | Where each run's report is written, a folder per month |
+| `HCV_ICU_REHEARSAL_NOTIFY_EMAIL` | (empty: failure list) | Rehearsal summary recipients |
+| `HCV_ICU_REHEARSAL_SCHEDULE` | `0 2 1-7 * *` | When the rehearsal wakes (SAST). Its first task lets only the month's first working day through |
+| `HCV_NON_WORKING_DAYS` | (empty) | Extra non-working dates, `YYYY-MM-DD` comma-separated: holidays declared at short notice, HCV shutdown days |
 | `FERNET_KEY` | (empty) | Encryption key for stored connections |
 | `SENDGRID_API_KEY` | (empty) | SendGrid API key — only if reverting email to SendGrid |
 | `SMTP_HOST` | `smtp.sendgrid.net` | SMTP server (only used by the disabled SendGrid block) |

@@ -137,6 +137,25 @@ x-airflow-common:
     AIRFLOW_VAR_HCV_DESK_REPORT_TOKEN: ${HCV_DESK_REPORT_TOKEN:-}
     AIRFLOW_VAR_HCV_DESK_STUCK_DAYS: ${HCV_DESK_STUCK_DAYS:-14}
 
+    # ── ICU v2 month-end migration rehearsal (icu_migration_rehearsal) ───
+    # Rebuilds UAT's ICU v2 and runs every import, one task per stage. Set
+    # these on ONE stack only (prod): on the others the DAG stays paused and
+    # check_config fails if it is unpaused. The ICU v2 API is reached on
+    # hcv-icu-migration-net (the worker's networks, below).
+    AIRFLOW_VAR_HCV_ICU_MIGRATION_URL: ${HCV_ICU_MIGRATION_URL:-}
+    AIRFLOW_VAR_HCV_ICU_MIGRATION_TOKEN: ${HCV_ICU_MIGRATION_TOKEN:-}
+    AIRFLOW_VAR_HCV_DESK_EXPORT_TOKEN: ${HCV_DESK_EXPORT_TOKEN:-}
+    AIRFLOW_VAR_HCV_ICU_LINKS_FILE: ${HCV_ICU_LINKS_FILE:-/mnt/reports/icu-rehearsal/inputs/icu_vehicle_catalogue_links.csv}
+    AIRFLOW_VAR_HCV_ICU_LINKS_MAX_AGE_DAYS: ${HCV_ICU_LINKS_MAX_AGE_DAYS:-120}
+    AIRFLOW_VAR_HCV_ICU_REHEARSAL_SKIP: ${HCV_ICU_REHEARSAL_SKIP:-}
+    AIRFLOW_VAR_HCV_ICU_FRESHNESS_DAYS: ${HCV_ICU_FRESHNESS_DAYS:-5}
+    AIRFLOW_VAR_HCV_ICU_REHEARSAL_SHARE_DIR: ${HCV_ICU_REHEARSAL_SHARE_DIR:-/mnt/reports/icu-rehearsal}
+    AIRFLOW_VAR_HCV_ICU_REHEARSAL_NOTIFY_EMAIL: ${HCV_ICU_REHEARSAL_NOTIFY_EMAIL:-}
+    # Wakes on days 1 to 7: the DAG's first task lets only the month's first
+    # working day through (weekends, SA public holidays, HCV_NON_WORKING_DAYS).
+    AIRFLOW_VAR_HCV_ICU_REHEARSAL_SCHEDULE: ${HCV_ICU_REHEARSAL_SCHEDULE:-0 2 1-7 * *}
+    AIRFLOW_VAR_HCV_NON_WORKING_DAYS: ${HCV_NON_WORKING_DAYS:-}
+
     # ── SMB reports share (bind-mounted at /mnt/reports, see volumes) ────
     AIRFLOW_VAR_HCV_MONTHLY_EXTRACT_SHARE_DIR: ${HCV_MONTHLY_EXTRACT_SHARE_DIR:-/mnt/reports/monthly}
     AIRFLOW_VAR_HCV_DESK_REPORT_SHARE_DIR: ${HCV_DESK_REPORT_SHARE_DIR:-/mnt/reports/claims-desk}
@@ -346,6 +365,18 @@ services:
     environment:
       <<: *airflow-common-env
       DUMB_INIT_SETSID: "0"
+    # hcv-desk-db-net reaches the two internal API databases for
+    # refresh_uat_towing, which runs on this worker. They left hcv-net, so this
+    # is the only route to them. Made by hand once per host, isolated
+    # (--internal): see hcv-internal-icu-api/docker-compose.yml "Networks".
+    # hcv-icu-migration-net reaches the UAT ICU v2 API for
+    # icu_migration_rehearsal, and nothing else is on it. Made by hand once per
+    # host, isolated: docker network create --internal hcv-icu-migration-net
+    # (see hcv-icu-web docs/DEPLOY.md "Month-end rehearsals").
+    networks:
+      - hcv-net
+      - hcv-desk-db-net
+      - hcv-icu-migration-net
     # Contain runaway tasks: a single sync exceeding this is OOM-killed inside
     # the worker (clean task failure + retry) rather than taking down the host.
     # Override per environment via WORKER_MEM_LIMIT.
@@ -420,4 +451,8 @@ volumes:
 
 networks:
   hcv-net:
+    external: true
+  hcv-desk-db-net:
+    external: true
+  hcv-icu-migration-net:
     external: true
